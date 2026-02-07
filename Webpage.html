@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>For You ❤️</title>
+  <link rel="stylesheet" href="Style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="hearts"></div>
+
+  <!-- YES / NO CARD -->
+  <div class="card" id="questionCard">
+    <h1>Do you love me? 💕</h1>
+
+    <div class="buttons">
+      <button class="yes" onclick="yesClick()">Yes 💖</button>
+      <button class="no" onclick="noClick()">No 💔</button>
+    </div>
+
+    <p id="message"></p>
+  </div>
+
+  <!-- SLIDER CARD (HIDDEN INITIALLY) -->
+  <div class="card" id="sliderCard" style="display: none;">
+    <h1>How much do you love me? 💗</h1>
+
+    <input
+      type="range"
+      min="0"
+      max="100"
+      step="10"
+      value="0"
+      class="slider"
+      oninput="showLoveMessage(this.value)"
+    />
+
+    <p id="lovePercent">0%</p>
+    <p id="loveMessage"></p>
+    
+    <!-- NEXT BUTTON (HIDDEN INITIALLY) -->
+  <button
+    class="yes"
+    id="nextBtn"
+    style="display: none; margin-top: 20px;"
+    onclick="goNext()"
+  >
+    Next ➜
+  </button>
+</div>
+
+<!-- LOVE LETTER CARD -->
+<div class="card letter-card" id="letterCard" style="display: none;">
+  <h1>Avipsa ❤️</h1>
+
+  <p id="letterText"></p>
+
+  <button
+  id="finalNextBtn"
+  class="yes"
+  style="display: none; margin-top: 30px;"
+  onclick="goFinalNext()"
+>
+  Next ➜
+</button>
+
+
+  <!-- Background music -->
+  <audio id="bgMusic" loop>
+    <source src="Tum Hi Ho.mp3" type="audio/mpeg">
+  </audio>
+</div>
+
+<!-- MEMORY QUIZ CARD -->
+<div class="card" id="quizCard" style="display: none;">
+  <h1>Memory Quiz 💕</h1>
+
+  <p id="quizQuestion"></p>
+
+  <div class="quiz-options">
+    <button onclick="checkAnswer(0)">Option 1</button>
+    <button onclick="checkAnswer(1)">Option 2</button>
+    <button onclick="checkAnswer(2)">Option 3</button>
+    <button onclick="checkAnswer(3)">Option 4</button>
+  </div>
+
+  <p id="quizResult"></p>
+
+  <button
+    id="nextQuizBtn"
+    class="yes"
+    style="display: none; margin-top: 20px;"
+    onclick="nextQuestion()"
+  >
+    Next ➜
+  </button>
+
+  <button
+    id="proceedBtn"
+    class="yes"
+    style="display: none; margin-top: 25px;"
+    onclick="proceedFurther()"
+  >
+    Proceed ➜
+  </button>
+</div>
+
+<!-- PHOTO ALBUM CARD -->
+<div class="card" id="albumCard" style="display: none;">
+  <h1 class="album-title">Woman I Love ❤️</h1>
+
+  <div class="album-container" id="albumContainer">
+    <!-- Images will be injected via JS -->
+  </div>
+
+  <button
+    class="yes"
+    id="finishBtn"
+    style="margin-top: 25px;"
+    onclick="finishJourney()"
+  >
+    Finish ❤️
+</button>
+</div>
+
+<!-- FINAL NOTE CARD -->
+<div class="card" id="finalCard" style="display: none;">
+  <h1>One Last Thing ❤️</h1>
+
+  <p id="finalNote">
+    This little page may end here, but what I feel for you doesn’t.  
+    I Hope our Love meets the Eternal Timeline, we get the future we want, marry each other and have some cute babies. 😄
+    Thank you for being my love. 💖
+  </p>
+</div>
+
+
+
+  <script src="ABG.js"></script>
+</body>
+</html>
